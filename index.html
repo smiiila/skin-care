@@ -3,47 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F2545B">
 <title>Догляд сьогодні</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Unbounded:wght@800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#faf8f5;--card:#fff;--text:#1f1d1a;--muted:#6f6a63;--accent:#0f6e56;--accent-bg:#e1f5ee;--line:#e6e1d9;--warn-bg:#faeeda;--warn:#854f0b}
-@media(prefers-color-scheme:dark){:root{--bg:#171614;--card:#222120;--text:#f1eee8;--muted:#a39d93;--accent:#5dcaa5;--accent-bg:#04342c;--line:#363431;--warn-bg:#412402;--warn:#fac775}}
+:root{--bg:#F2545B;--acc:#FFD23F;--ink:#111}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-main{max-width:480px;margin:0 auto;padding:20px 16px 40px}
-h1{font-size:26px;font-weight:600;margin:4px 0 2px}
-.sub{color:var(--muted);margin:0 0 16px}
-.tabs{display:flex;gap:8px;margin-bottom:16px}
-.tabs button{flex:1;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit}
-.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.note{background:var(--accent-bg);color:var(--accent);border-radius:10px;padding:10px 12px;margin:0 0 16px;font-size:15px}
-.note.warn{background:var(--warn-bg);color:var(--warn)}
-h2{font-size:15px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:24px 0 8px}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--ink);font:700 16px/1.45 "Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;background-color:var(--bg);background-image:radial-gradient(rgba(17,17,17,.12) 1.6px,transparent 1.8px);background-size:16px 16px}
+main{position:relative;max-width:480px;margin:0 auto;padding:18px 16px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.pills{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.pill{display:inline-block;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:3px 12px;font:900 12px/1.4 "Nunito",sans-serif;letter-spacing:.06em;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink)}
+.mas{position:relative;width:68px;height:68px;margin-right:8px}
+.mas svg.m{display:block;transform-origin:50% 90%}
+.sp{position:absolute}
+.sp1{left:-30px;top:4px}
+.sp2{right:-8px;top:-8px}
+@media (prefers-reduced-motion:no-preference){.mas svg.m{animation:wob 2.4s ease-in-out infinite}}
+@keyframes wob{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+h1{margin:10px 0 16px;font:900 min(9.2vw,46px)/1.05 "Unbounded","Arial Black",Impact,sans-serif;text-transform:uppercase;color:var(--acc);paint-order:stroke fill;-webkit-text-stroke:7px var(--ink);text-shadow:4px 4px 0 var(--ink);overflow-wrap:normal}
+.tabs{display:flex;gap:10px;margin:0 0 18px}
+.tabs button{flex:1;padding:11px 8px;border:3px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:900 14px "Unbounded","Arial Black",sans-serif;text-transform:uppercase;box-shadow:4px 4px 0 var(--ink);cursor:pointer}
+.tabs button.on{background:var(--acc);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.note{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:10px 14px;margin:0 0 14px;box-shadow:4px 4px 0 var(--ink);font-size:15px;line-height:1.4}
+.note::before{content:"ПІДКАЗКА";display:inline-block;background:var(--ink);color:#fff;font:900 10px/1 "Unbounded",sans-serif;padding:5px 9px;border-radius:999px;margin-right:8px;vertical-align:middle;letter-spacing:.04em}
+.note.epi{background:var(--acc)}
+.note.epi::before{content:"ФОТОЕПІЛЯЦІЯ"}
+.note.warn::before{background:#F2545B}
+h2{display:inline-block;margin:22px 0 10px;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:5px 14px;font:900 12px/1.2 "Unbounded","Arial Black",sans-serif;text-transform:uppercase;letter-spacing:.04em;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--ink)}
 ol{list-style:none;margin:0;padding:0}
-li{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
-label{display:flex;gap:12px;padding:12px 14px;align-items:flex-start}
-input{width:22px;height:22px;margin-top:2px;accent-color:var(--accent);flex:none}
-.t{font-weight:600}
-.d{color:var(--muted);font-size:14px}
-li.done .t{text-decoration:line-through;color:var(--muted)}
-.reset{display:block;margin:20px auto 0;background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline}
+li{position:relative;background:#fff;border:3px solid var(--ink);border-radius:18px;margin-bottom:10px;box-shadow:4px 4px 0 var(--ink)}
+label{display:flex;gap:12px;padding:12px 14px;align-items:center;cursor:pointer}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font:900 14px "Unbounded","Arial Black",sans-serif}
+.txt{flex:1;min-width:0}
+.t{font-weight:900;font-size:17px;line-height:1.2}
+.d{font-weight:700;font-size:14px;color:#4a4740;margin-top:2px}
+input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.sw{flex:none;position:relative;width:30px;height:30px;border:3px solid var(--ink);border-radius:9px;background:#fff}
+.sw::after{content:"";position:absolute;left:7px;top:1px;width:7px;height:14px;border:solid var(--ink);border-width:0 4px 4px 0;transform:rotate(45deg);opacity:0}
+input:checked+.sw{background:var(--acc)}
+input:checked+.sw::after{opacity:1}
+input:focus-visible+.sw{outline:3px solid var(--ink);outline-offset:3px}
+li.done{background:#f3efe2}
+@supports(background:color-mix(in srgb,red,blue)){li.done{background:color-mix(in srgb,var(--acc) 30%,#fff)}}
+li.done .t{text-decoration:line-through;text-decoration-thickness:3px}
+.foot{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:26px}
+.reset{display:block;margin:18px auto 0;padding:8px 16px;background:#fff;border:3px solid var(--ink);border-radius:999px;color:var(--ink);font:900 13px "Nunito",sans-serif;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
 </style>
 </head>
 <body>
 <main>
+<div class="top">
+<div class="pills"><span class="pill" id="modepill"></span><span class="pill" id="weekpill"></span></div>
+<div class="mas">
+<svg class="sp sp1" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1C13 8 16 11 23 12C16 13 13 16 12 23C11 16 8 13 1 12C8 11 11 8 12 1Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>
+<svg class="sp sp2" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1C13 8 16 11 23 12C16 13 13 16 12 23C11 16 8 13 1 12C8 11 11 8 12 1Z" fill="#fff" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/></svg>
+<div id="masv"></div>
+</div>
+</div>
 <h1 id="day"></h1>
-<p class="sub" id="sub"></p>
 <div class="tabs"><button id="bm">Ранок</button><button id="be">Вечір</button></div>
-<div class="note" id="note"></div>
-<div class="note" id="epi" hidden></div>
+<div class="note epi" id="epi" hidden></div>
 <h2>Обличчя</h2>
 <ol id="steps"></ol>
 <div id="bwrap"></div>
 <div id="mwrap"></div>
+<div class="foot" aria-hidden="true">
+<svg width="26" height="26" viewBox="0 0 24 24"><path d="M14 1L4 14H11L9 23L20 9H13Z" fill="#FFD23F" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>
+<svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 1C13 8 16 11 23 12C16 13 13 16 12 23C11 16 8 13 1 12C8 11 11 8 12 1Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>
+<svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2C12 2 5 10 5 15A7 7 0 0 0 19 15C19 10 12 2 12 2Z" fill="#5AA9F0" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>
+</div>
 <button class="reset" id="reset">Скинути відмітки</button>
 </main>
 <script>
 var START=new Date(2026,10,30);
 var DAYS=["Неділя","Понеділок","Вівторок","Середа","Четвер","П'ятниця","Субота"];
+var THEMES=[
+{bg:"#B98BE8",acc:"#FFD23F"},
+{bg:"#F2545B",acc:"#FFD23F"},
+{bg:"#FFD23F",acc:"#5AA9F0"},
+{bg:"#8BD35A",acc:"#F7A8CF"},
+{bg:"#5AA9F0",acc:"#FFD23F"},
+{bg:"#F7A8CF",acc:"#8BD35A"},
+{bg:"#FF9F43",acc:"#5AA9F0"}
+];
 var MASSAGE=[
 ["Шия","від ключиць вгору до щелепи, куполом"],
 ["Щелепа","від підборіддя до вуха, куполом"],
@@ -60,11 +106,11 @@ var RETIN=["Retin-Collagen крем","тонким шаром, без BHA в ц�
 var BHA=["BHA 2%","на ватному диску, чекай 10 хв"];
 var MASK=["Глиняна маска","на Т-зону 10 хв, змити"];
 var MORNING=[["Піна або вода","м'яке очищення"],TONER,["Ніацинамід","кілька крапель на все обличчя"],["BB з SPF 30","достатньо, щоб покрити все обличчя"]];
-
 var BODY=["Крем для тіла","на вологу шкіру після душу"];
 var LIPS_AM=["Бальзам для губ","з SPF, оновлюй протягом дня"];
 var LIPS_PM=["Маска або густий бальзам для губ","товстий шар на ніч"];
 var EPI_NEXT=new Date(2026,11,3);
+
 var p=new URLSearchParams(location.search);
 var now=new Date();
 var h=now.getHours();
@@ -105,6 +151,16 @@ function epi(){
  return{warn:false,text:"Наступна фотоепіляція: "+nx.toLocaleDateString("uk-UA",{day:"numeric",month:"long"})+", через "+left+" дн. Між сеансами тільки гоління, без воску й епілятора."};
 }
 
+function mascot(T){
+ var mouths=[
+  '<path d="M32 64Q50 86 68 64Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M42 66V73M50 67V76M58 66V73" stroke="#111" stroke-width="3" stroke-linecap="round"/>',
+  '<ellipse cx="52" cy="70" rx="6" ry="9" fill="#E8485B" stroke="#111" stroke-width="4"/>',
+  '<path d="M34 64Q50 82 66 64Z" fill="#7a1f2b" stroke="#111" stroke-width="4" stroke-linejoin="round"/><ellipse cx="52" cy="76" rx="8" ry="7" fill="#F59CBB" stroke="#111" stroke-width="4"/>',
+  '<path d="M34 66Q50 82 66 66" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>'
+ ];
+ return '<svg class="m" viewBox="0 0 100 100" width="68" height="68" aria-hidden="true"><path d="M50 8C72 6 94 22 92 48C96 72 76 94 50 92C24 96 4 74 8 48C6 24 28 10 50 8Z" fill="'+T.acc+'" stroke="#111" stroke-width="4" stroke-linejoin="round"/><ellipse cx="36" cy="42" rx="11" ry="13" fill="#fff" stroke="#111" stroke-width="4"/><ellipse cx="64" cy="42" rx="11" ry="13" fill="#fff" stroke="#111" stroke-width="4"/><circle cx="40" cy="45" r="5" fill="#111"/><circle cx="68" cy="45" r="5" fill="#111"/>'+mouths[day%4]+'</svg>';
+}
+
 var key="sc:"+today.toDateString()+":"+mode+":"+day;
 function load(){try{return JSON.parse(localStorage.getItem(key)||"{}")}catch(e){return{}}}
 function save(s){try{localStorage.setItem(key,JSON.stringify(s))}catch(e){}}
@@ -116,13 +172,16 @@ function list(el,items,pre){
   var id=pre+i;
   var li=document.createElement("li");
   var lab=document.createElement("label");
+  var n=document.createElement("span");n.className="n";n.textContent=i+1;
+  var box=document.createElement("div");box.className="txt";
+  box.innerHTML='<div class="t"></div><div class="d"></div>';
+  box.children[0].textContent=s[0];
+  box.children[1].textContent=s[1];
   var cb=document.createElement("input");
   cb.type="checkbox";cb.checked=!!state[id];
-  var box=document.createElement("div");
-  box.innerHTML='<div class="t"></div><div class="d"></div>';
-  box.children[0].textContent=(i+1)+". "+s[0];
-  box.children[1].textContent=s[1];
-  lab.appendChild(cb);lab.appendChild(box);li.appendChild(lab);
+  var sw=document.createElement("span");sw.className="sw";
+  lab.appendChild(n);lab.appendChild(box);lab.appendChild(cb);lab.appendChild(sw);
+  li.appendChild(lab);
   if(cb.checked)li.className="done";
   cb.onchange=function(){state[id]=cb.checked;li.className=cb.checked?"done":"";save(state)};
   el.appendChild(li);
@@ -131,11 +190,18 @@ function list(el,items,pre){
 
 function render(){
  var pl=plan();
+ var T=THEMES[day]||THEMES[1];
+ var rs=document.documentElement.style;
+ rs.setProperty("--bg",T.bg);
+ rs.setProperty("--acc",T.acc);
+ var tc=document.querySelector('meta[name="theme-color"]');
+ if(tc)tc.setAttribute("content",T.bg);
+ document.getElementById("masv").innerHTML=mascot(T);
  document.getElementById("day").textContent=DAYS[day];
- document.getElementById("sub").textContent=(mode==="morning"?"Ранковий догляд":"Вечірній догляд")+" · тиждень "+week;
+ document.getElementById("modepill").textContent=mode==="morning"?"Ранковий догляд":"Вечірній догляд";
+ document.getElementById("weekpill").textContent="Тиждень "+week;
  document.getElementById("bm").className=mode==="morning"?"on":"";
  document.getElementById("be").className=mode==="evening"?"on":"";
- document.getElementById("note").textContent=pl.note;
  list(document.getElementById("steps"),pl.steps,"s");
  var bw=document.getElementById("bwrap");
  bw.innerHTML="";
@@ -144,7 +210,7 @@ function render(){
  bw.appendChild(bh);bw.appendChild(bo);
  list(bo,pl.body,"b");
  var ep=epi(),ee=document.getElementById("epi");
- if(ep){ee.hidden=false;ee.className="note"+(ep.warn?" warn":"");ee.textContent=ep.text}else{ee.hidden=true}
+ if(ep){ee.hidden=false;ee.className="note epi"+(ep.warn?" warn":"");ee.textContent=ep.text}else{ee.hidden=true}
  var mw=document.getElementById("mwrap");
  mw.innerHTML="";
  if(pl.massage){
