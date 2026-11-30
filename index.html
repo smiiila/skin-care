@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Догляд сьогодні</title>
+<style>
+:root{--bg:#faf8f5;--card:#fff;--text:#1f1d1a;--muted:#6f6a63;--accent:#0f6e56;--accent-bg:#e1f5ee;--line:#e6e1d9;--warn-bg:#faeeda;--warn:#854f0b}
+@media(prefers-color-scheme:dark){:root{--bg:#171614;--card:#222120;--text:#f1eee8;--muted:#a39d93;--accent:#5dcaa5;--accent-bg:#04342c;--line:#363431;--warn-bg:#412402;--warn:#fac775}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:480px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:26px;font-weight:600;margin:4px 0 2px}
+.sub{color:var(--muted);margin:0 0 16px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.note{background:var(--accent-bg);color:var(--accent);border-radius:10px;padding:10px 12px;margin:0 0 16px;font-size:15px}
+.note.warn{background:var(--warn-bg);color:var(--warn)}
+h2{font-size:15px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:24px 0 8px}
+ol{list-style:none;margin:0;padding:0}
+li{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+label{display:flex;gap:12px;padding:12px 14px;align-items:flex-start}
+input{width:22px;height:22px;margin-top:2px;accent-color:var(--accent);flex:none}
+.t{font-weight:600}
+.d{color:var(--muted);font-size:14px}
+li.done .t{text-decoration:line-through;color:var(--muted)}
+.reset{display:block;margin:20px auto 0;background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline}
+</style>
+</head>
+<body>
+<main>
+<h1 id="day"></h1>
+<p class="sub" id="sub"></p>
+<div class="tabs"><button id="bm">Ранок</button><button id="be">Вечір</button></div>
+<div class="note" id="note"></div>
+<div class="note" id="epi" hidden></div>
+<h2>Обличчя</h2>
+<ol id="steps"></ol>
+<div id="bwrap"></div>
+<div id="mwrap"></div>
+<button class="reset" id="reset">Скинути відмітки</button>
+</main>
+<script>
+var START=new Date(2026,10,30);
+var DAYS=["Неділя","Понеділок","Вівторок","Середа","Четвер","П'ятниця","Субота"];
+var MASSAGE=[
+["Шия","від ключиць вгору до щелепи, куполом"],
+["Щелепа","від підборіддя до вуха, куполом"],
+["Щоки","від крил носа до вуха, куполом"],
+["Очі","кульками, дуже легко, від носа назовні по кісточці"],
+["Брови і лоб","від центру до скронь, куполом"],
+["Скроні","3-4 маленьких кола кулькою"],
+["Дренаж","від вуха вниз по шиї до ключиць"]
+];
+var CLEAN=["Піна","очищення; двічі, якщо був BB"];
+var TONER=["Тонік","Skin1004 Hyalu-Cica"];
+var REJ=["Rejuran","тонким шаром"];
+var RETIN=["Retin-Collagen крем","тонким шаром, без BHA в цей вечір"];
+var BHA=["BHA 2%","на ватному диску, чекай 10 хв"];
+var MASK=["Глиняна маска","на Т-зону 10 хв, змити"];
+var MORNING=[["Піна або вода","м'яке очищення"],TONER,["Ніацинамід","кілька крапель на все обличчя"],["BB з SPF 30","достатньо, щоб покрити все обличчя"]];
+
+var BODY=["Крем для тіла","на вологу шкіру після душу"];
+var LIPS_AM=["Бальзам для губ","з SPF, оновлюй протягом дня"];
+var LIPS_PM=["Маска або густий бальзам для губ","товстий шар на ніч"];
+var EPI_NEXT=new Date(2026,11,3);
+var p=new URLSearchParams(location.search);
+var now=new Date();
+var h=now.getHours();
+var mode=p.get("mode")||((h>=4&&h<16)?"morning":"evening");
+var day=p.has("day")?parseInt(p.get("day"),10):now.getDay();
+var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+var week=Math.max(1,Math.floor(Math.round((today-START)/864e5)/7)+1);
+
+function basePlan(){
+ if(mode==="morning")return{steps:MORNING,massage:false,note:"SPF щодня, навіть узимку."};
+ if(day===1||day===4)return{steps:[CLEAN,BHA,REJ],massage:false,note:"Вечір BHA: без тоніка, без ретиналю, без масажу."};
+ if(day===2)return{steps:[CLEAN,TONER,RETIN],massage:false,note:"Вечір ретиналю: без BHA і без масажу."};
+ if(day===6){
+  if(week>=3)return{steps:[CLEAN,TONER,RETIN],massage:false,note:"Вечір ретиналю: без BHA і без масажу."};
+  return{steps:[CLEAN,TONER,REJ],massage:true,note:"Ретиналь у суботу з 3-го тижня, поки що Rejuran."};
+ }
+ if(day===5)return{steps:[CLEAN,MASK,TONER,REJ],massage:true,note:"Маска, якщо вона вже є. Потім масаж."};
+ return{steps:[CLEAN,TONER,REJ],massage:true,note:"Спокійний вечір: можна масаж."};
+}
+
+function plan(){
+ var r=basePlan();
+ r.body=mode==="morning"?[LIPS_AM]:[BODY,LIPS_PM];
+ return r;
+}
+
+function epi(){
+ var q=p.get("epi");
+ var base=q?new Date(q+"T00:00:00"):EPI_NEXT;
+ if(!base||isNaN(base))return null;
+ var d=Math.round((today-base)/864e5);
+ var k,left;
+ if(d<0){k=-1;left=-d}else{k=d%14;left=k===0?0:14-k}
+ if(left===0)return{warn:true,text:"Сьогодні фотоепіляція (бікіні, пахви, ноги). До процедури шкіра чиста і суха: без крему, дезодоранту й парфуму на цих зонах. Після: заспокійливий крем (пантенол, алое), 2 дні без сонця, сауни, гарячого душу й тісного одягу."};
+ if(left===1)return{warn:true,text:"Завтра фотоепіляція. Сьогодні ввечері поголи бікіні, пахви й ноги. Без скрабів і автозасмаги."};
+ if(k===1||k===2)return{warn:true,text:"Після фотоепіляції: без сонця, сауни, гарячого душу, скрабів і тісного одягу. Зволожуй заспокійливим кремом."};
+ var nx=new Date(today.getFullYear(),today.getMonth(),today.getDate()+left);
+ return{warn:false,text:"Наступна фотоепіляція: "+nx.toLocaleDateString("uk-UA",{day:"numeric",month:"long"})+", через "+left+" дн. Між сеансами тільки гоління, без воску й епілятора."};
+}
+
+var key="sc:"+today.toDateString()+":"+mode+":"+day;
+function load(){try{return JSON.parse(localStorage.getItem(key)||"{}")}catch(e){return{}}}
+function save(s){try{localStorage.setItem(key,JSON.stringify(s))}catch(e){}}
+var state=load();
+
+function list(el,items,pre){
+ el.innerHTML="";
+ items.forEach(function(s,i){
+  var id=pre+i;
+  var li=document.createElement("li");
+  var lab=document.createElement("label");
+  var cb=document.createElement("input");
+  cb.type="checkbox";cb.checked=!!state[id];
+  var box=document.createElement("div");
+  box.innerHTML='<div class="t"></div><div class="d"></div>';
+  box.children[0].textContent=(i+1)+". "+s[0];
+  box.children[1].textContent=s[1];
+  lab.appendChild(cb);lab.appendChild(box);li.appendChild(lab);
+  if(cb.checked)li.className="done";
+  cb.onchange=function(){state[id]=cb.checked;li.className=cb.checked?"done":"";save(state)};
+  el.appendChild(li);
+ });
+}
+
+function render(){
+ var pl=plan();
+ document.getElementById("day").textContent=DAYS[day];
+ document.getElementById("sub").textContent=(mode==="morning"?"Ранковий догляд":"Вечірній догляд")+" · тиждень "+week;
+ document.getElementById("bm").className=mode==="morning"?"on":"";
+ document.getElementById("be").className=mode==="evening"?"on":"";
+ document.getElementById("note").textContent=pl.note;
+ list(document.getElementById("steps"),pl.steps,"s");
+ var bw=document.getElementById("bwrap");
+ bw.innerHTML="";
+ var bh=document.createElement("h2");bh.textContent="Тіло і губи";
+ var bo=document.createElement("ol");
+ bw.appendChild(bh);bw.appendChild(bo);
+ list(bo,pl.body,"b");
+ var ep=epi(),ee=document.getElementById("epi");
+ if(ep){ee.hidden=false;ee.className="note"+(ep.warn?" warn":"");ee.textContent=ep.text}else{ee.hidden=true}
+ var mw=document.getElementById("mwrap");
+ mw.innerHTML="";
+ if(pl.massage){
+  var h2=document.createElement("h2");h2.textContent="Масаж 5-7 хв, кожен рух 5 разів";
+  var ol=document.createElement("ol");ol.id="mlist";
+  mw.appendChild(h2);mw.appendChild(ol);
+  list(ol,MASSAGE,"m");
+ }
+}
+
+function setMode(m){mode=m;key="sc:"+today.toDateString()+":"+mode+":"+day;state=load();render()}
+document.getElementById("bm").onclick=function(){setMode("morning")};
+document.getElementById("be").onclick=function(){setMode("evening")};
+document.getElementById("reset").onclick=function(){state={};save(state);render()};
+render();
+</script>
+</body>
+</html>
