@@ -16,7 +16,7 @@ body{margin:0;min-height:100vh;color:var(--ink);font:700 16px/1.45 "Nunito",syst
 main{position:relative;max-width:480px;margin:0 auto;padding:18px 16px 48px}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .pills{max-width:calc(100% - 84px);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.pill{display:inline-block;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:3px 12px;font:900 12px/1.4 "Nunito",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.pill{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font:900 12px/1.4 "Nunito",sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .mas{position:relative;width:68px;height:68px;margin-right:8px}
 .mas svg.m{display:block;transform-origin:50% 90%}
 .sp{position:absolute}
@@ -24,34 +24,34 @@ main{position:relative;max-width:480px;margin:0 auto;padding:18px 16px 48px}
 .sp2{right:-8px;top:-8px}
 @media (prefers-reduced-motion:no-preference){.mas svg.m{animation:wob 2.4s ease-in-out infinite}}
 @keyframes wob{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-h1{margin:10px 0 16px;font:900 min(9.2vw,46px)/1.05 "Unbounded","Arial Black",Impact,sans-serif;text-transform:uppercase;color:var(--acc);paint-order:stroke fill;-webkit-text-stroke:7px var(--ink);overflow-wrap:normal}
+h1{margin:10px 0 16px;font:900 min(9.2vw,46px)/1.05 "Unbounded","Arial Black",Impact,sans-serif;text-transform:uppercase;color:var(--acc);paint-order:stroke fill;-webkit-text-stroke:5px var(--ink);overflow-wrap:normal}
 .tabs{display:flex;gap:10px;margin:0 0 18px}
-.tabs button{flex:1;padding:11px 8px;border:3px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:900 14px "Unbounded","Arial Black",sans-serif;text-transform:uppercase;cursor:pointer}
+.tabs button{flex:1;padding:11px 8px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:900 14px "Unbounded","Arial Black",sans-serif;text-transform:uppercase;cursor:pointer}
 .tabs button.on{background:var(--acc)}
-.note{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:10px 14px;margin:0 0 14px;font-size:15px;line-height:1.4}
+.note{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:10px 14px;margin:0 0 14px;font-size:15px;line-height:1.4}
 .note::before{content:"ПІДКАЗКА";display:inline-block;background:var(--ink);color:#fff;font:900 10px/1 "Unbounded",sans-serif;padding:5px 9px;border-radius:999px;margin-right:8px;vertical-align:middle;letter-spacing:.04em}
-.note.epi{background:var(--acc)}
+.note.epi{background:none;border:0;padding:0 2px}
 .note.epi::before{content:"ФОТОЕПІЛЯЦІЯ"}
 .note.warn::before{background:#E8737E}
-h2{display:inline-block;margin:22px 0 10px;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:5px 14px;font:900 12px/1.2 "Unbounded","Arial Black",sans-serif;text-transform:uppercase;letter-spacing:.04em;transform:rotate(-2deg)}
+h2{display:inline-block;margin:22px 0 10px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:5px 14px;font:900 12px/1.2 "Unbounded","Arial Black",sans-serif;text-transform:uppercase;letter-spacing:.04em;transform:rotate(-2deg)}
 ol{list-style:none;margin:0;padding:0}
-li{position:relative;background:#fff;border:3px solid var(--ink);border-radius:18px;margin-bottom:10px}
+li{position:relative;background:#fff;border:2px solid var(--ink);border-radius:18px;margin-bottom:10px}
 label{display:flex;gap:12px;padding:12px 14px;align-items:center;cursor:pointer}
-.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font:900 14px "Unbounded","Arial Black",sans-serif}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font:900 14px "Unbounded","Arial Black",sans-serif}
 .txt{flex:1;min-width:0}
 .t{font-weight:900;font-size:17px;line-height:1.2}
 .d{font-weight:700;font-size:14px;color:#4a4740;margin-top:2px}
 input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.sw{flex:none;position:relative;width:30px;height:30px;border:3px solid var(--ink);border-radius:9px;background:#fff}
-.sw::after{content:"";position:absolute;left:7px;top:1px;width:7px;height:14px;border:solid var(--ink);border-width:0 4px 4px 0;transform:rotate(45deg);opacity:0}
+.sw{flex:none;position:relative;width:30px;height:30px;border:2px solid var(--ink);border-radius:9px;background:#fff}
+.sw::after{content:"";position:absolute;left:7px;top:1px;width:7px;height:14px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg);opacity:0}
 input:checked+.sw{background:var(--acc)}
 input:checked+.sw::after{opacity:1}
-input:focus-visible+.sw{outline:3px solid var(--ink);outline-offset:3px}
+input:focus-visible+.sw{outline:2px solid var(--ink);outline-offset:3px}
 li.done{background:#f3efe2}
 @supports(background:color-mix(in srgb,red,blue)){li.done{background:color-mix(in srgb,var(--acc) 30%,#fff)}}
 li.done .t{text-decoration:line-through;text-decoration-thickness:3px}
 .foot{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:26px}
-.reset{display:block;margin:18px auto 0;padding:8px 16px;background:#fff;border:3px solid var(--ink);border-radius:999px;color:var(--ink);font:900 13px "Nunito",sans-serif;cursor:pointer}
+.reset{display:block;margin:18px auto 0;padding:8px 16px;background:#fff;border:2px solid var(--ink);border-radius:999px;color:var(--ink);font:900 13px "Nunito",sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -82,13 +82,13 @@ li.done .t{text-decoration:line-through;text-decoration-thickness:3px}
 var START=new Date(2026,10,30);
 var DAYS=["Неділя","Понеділок","Вівторок","Середа","Четвер","П'ятниця","Субота"];
 var THEMES=[
-{bg:"#DCCBF3",acc:"#FFE9A8"},
-{bg:"#F8C4C8",acc:"#FFE9A8"},
-{bg:"#FFEDAA",acc:"#BDDAF5"},
-{bg:"#CDE8B8",acc:"#F9D0E1"},
-{bg:"#BDDAF5",acc:"#FFE9A8"},
-{bg:"#F9D0E1",acc:"#CDE8B8"},
-{bg:"#FFD8B0",acc:"#BDDAF5"}
+{bg:"#DCCBF3",acc:"#FFE9A8",epi:"#FFD966"},
+{bg:"#F8C4C8",acc:"#FFE9A8",epi:"#FFD966"},
+{bg:"#FFEDAA",acc:"#BDDAF5",epi:"#9CCBF2"},
+{bg:"#CDE8B8",acc:"#F9D0E1",epi:"#FFD966"},
+{bg:"#BDDAF5",acc:"#FFE9A8",epi:"#FFD966"},
+{bg:"#F9D0E1",acc:"#CDE8B8",epi:"#9CCBF2"},
+{bg:"#FFD8B0",acc:"#BDDAF5",epi:"#9CCBF2"}
 ];
 var MASSAGE=[
 ["Шия","від ключиць вгору до щелепи, куполом"],
@@ -146,21 +146,36 @@ function epi(){
  var d=Math.round((today-base)/864e5);
  var k,left;
  if(d<0){k=-1;left=-d}else{k=d%14;left=k===0?0:14-k}
- if(left===0)return{warn:true,text:"Сьогодні фотоепіляція (бікіні, пахви, ноги). До процедури шкіра чиста і суха: без крему, дезодоранту й парфуму на цих зонах. Після: заспокійливий крем (пантенол, алое), 2 дні без сонця, сауни, гарячого душу й тісного одягу."};
- if(left===1)return{warn:true,text:"Завтра фотоепіляція. Сьогодні ввечері поголи бікіні, пахви й ноги. Без скрабів і автозасмаги."};
- if(k===1||k===2)return{warn:true,text:"Після фотоепіляції: без сонця, сауни, гарячого душу, скрабів і тісного одягу. Зволожуй заспокійливим кремом."};
- var nx=new Date(today.getFullYear(),today.getMonth(),today.getDate()+left);
- return{warn:false,text:"Наступна фотоепіляція: "+nx.toLocaleDateString("uk-UA",{day:"numeric",month:"long"})+", через "+left+" дн. Між сеансами тільки гоління, без воску й епілятора."};
+ if(left===0)return{warn:true,text:"Сьогодні"};
+ if(left===1)return{warn:true,text:"Завтра"};
+ var m10=left%10,m100=left%100;
+ var w=(m10===1&&m100!==11)?"день":(m10>=2&&m10<=4&&(m100<10||m100>=20))?"дні":"днів";
+ return{warn:false,text:((m10===1&&m100!==11)?"Залишився ":"Залишилося ")+left+" "+w};
 }
 
 function mascot(T){
+ var HAIR=["#2B2B2B","#7A3E1D","#2B2B2B","#7A3E1D","#C8402F","#2B2B2B","#7A3E1D"][day];
+ var st='stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"';
+ var eo=function(x){return '<ellipse cx="'+x+'" cy="54" rx="6" ry="7" fill="#fff" '+st+'/><circle cx="'+(x+1)+'" cy="56" r="2.8" fill="#111"/>'};
+ var ec=function(x){return '<path d="M'+(x-7)+' 55Q'+x+' 47 '+(x+7)+' 55" fill="none" '+st+'/>'};
+ var eh=function(x){return '<path d="M'+x+' 61C'+(x-12)+' 53 '+(x-6)+' 45 '+x+' 51C'+(x+6)+' 45 '+(x+12)+' 53 '+x+' 61Z" fill="#E8454F" '+st+'/>'};
+ var eyes=[eo(36)+eo(64),ec(36)+ec(64),eo(36)+ec(64),eh(36)+eh(64)][day%4];
  var mouths=[
-  '<path d="M32 64Q50 86 68 64Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M42 66V73M50 67V76M58 66V73" stroke="#111" stroke-width="3" stroke-linecap="round"/>',
-  '<ellipse cx="52" cy="70" rx="6" ry="9" fill="#F29AA3" stroke="#111" stroke-width="4"/>',
-  '<path d="M34 64Q50 82 66 64Z" fill="#D9808E" stroke="#111" stroke-width="4" stroke-linejoin="round"/><ellipse cx="52" cy="76" rx="8" ry="7" fill="#F9C3D6" stroke="#111" stroke-width="4"/>',
-  '<path d="M34 66Q50 82 66 66" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>'
- ];
- return '<svg class="m" viewBox="0 0 100 100" width="68" height="68" aria-hidden="true"><path d="M50 8C72 6 94 22 92 48C96 72 76 94 50 92C24 96 4 74 8 48C6 24 28 10 50 8Z" fill="'+T.acc+'" stroke="#111" stroke-width="4" stroke-linejoin="round"/><ellipse cx="36" cy="42" rx="11" ry="13" fill="#fff" stroke="#111" stroke-width="4"/><ellipse cx="64" cy="42" rx="11" ry="13" fill="#fff" stroke="#111" stroke-width="4"/><circle cx="40" cy="45" r="5" fill="#111"/><circle cx="68" cy="45" r="5" fill="#111"/>'+mouths[day%4]+'</svg>';
+  '<path d="M42 69Q50 77 58 69" fill="none" '+st+'/>',
+  '<path d="M40 67Q50 82 60 67Z" fill="#D9808E" '+st+'/>',
+  '<ellipse cx="50" cy="71" rx="4.5" ry="6" fill="#D9808E" '+st+'/>',
+  '<path d="M41 67Q50 80 59 67Z" fill="#fff" '+st+'/>'
+ ][day%4];
+ return '<svg class="m" viewBox="0 0 100 100" width="68" height="68" aria-hidden="true">'
+ +'<path d="M50 5C22 5 8 28 10 56C11 74 7 85 15 94L85 94C93 85 89 74 90 56C92 28 78 5 50 5Z" fill="'+HAIR+'" '+st+'/>'
+ +'<ellipse cx="50" cy="58" rx="28" ry="31" fill="#FFD9C9" '+st+'/>'
+ +'<path d="M21 52C22 28 38 17 50 17C62 17 78 28 79 52C68 46 60 38 50 34C40 38 32 46 21 52Z" fill="'+HAIR+'" '+st+'/>'
+ +'<path d="M30 14Q36 9 44 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'
+ +'<ellipse cx="29" cy="66" rx="6" ry="4" fill="#F29AA3"/><ellipse cx="71" cy="66" rx="6" ry="4" fill="#F29AA3"/>'
+ +eyes+mouths
+ +'<circle cx="22" cy="72" r="4.5" fill="'+T.acc+'" '+st+'/><circle cx="78" cy="72" r="4.5" fill="'+T.acc+'" '+st+'/>'
+ +'<path d="M66 14L78 8L76 22Z M66 14L56 6L58 20Z" fill="'+T.acc+'" '+st+'/><circle cx="66" cy="14" r="4" fill="#fff" '+st+'/>'
+ +'</svg>';
 }
 
 var key="sc:"+today.toDateString()+":"+mode+":"+day;
@@ -196,6 +211,7 @@ function render(){
  var rs=document.documentElement.style;
  rs.setProperty("--bg",T.bg);
  rs.setProperty("--acc",T.acc);
+ rs.setProperty("--epi",T.epi);
  var tc=document.querySelector('meta[name="theme-color"]');
  if(tc)tc.setAttribute("content",T.bg);
  document.getElementById("masv").innerHTML=mascot(T);
